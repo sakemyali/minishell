@@ -1,0 +1,95 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yarikawa <yarikawa@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/04/27 19:21:51 by yarikawa          #+#    #+#             */
+/*   Updated: 2026/05/29 20:19:49 by yarikawa         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef MINISHELL_H
+# define MINISHELL_H
+
+# include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
+# include <unistd.h>
+# include <sys/wait.h>
+# include <fcntl.h>
+# include <signal.h>
+# include <readline/readline.h>
+# include <readline/history.h>
+# include <errno.h>
+# include <ctype.h>
+# include "libft/libft.h"
+
+extern volatile sig_atomic_t	g_signal;
+
+typedef enum e_token_type
+{
+	T_WORD,
+	T_PIPE,
+	T_REDIR_IN,
+	T_REDIR_OUT,
+	T_APPEND,
+	T_HEREDOC
+}	t_token_type;
+
+typedef struct s_token
+{
+	char			*value;
+	t_token_type	type;
+	struct s_token	*next;
+}	t_token;
+
+typedef struct s_redir
+{
+	t_token_type	type;
+	int				heredoc_fd;
+	char			*file;
+	struct s_redir	*next;
+}	t_redir;
+
+typedef struct s_cmd
+{
+	char			**argv;
+	t_redir			*redir;
+	int				*quoted;
+	struct s_cmd	*next;
+}	t_cmd;
+
+typedef struct s_env
+{
+	char			*key;
+	char			*value;
+	struct s_env	*next;
+}	t_env;
+
+typedef struct s_expand
+{
+	int		i;
+	char	quote;
+}	t_expand;
+
+typedef struct s_shell
+{
+	t_env	*env;
+	int		last_status;
+	t_cmd	*current_cmds;
+	int		should_exit;
+}	t_shell;
+
+t_token	*new_token(char *value, t_token_type type);
+void	add_token(t_token **list, t_token *new);
+t_token	*tokenize(char *input);
+t_cmd	*parse_command(t_token *tok);
+t_cmd	*new_cmd(void);
+t_cmd	*parse_pipeline(t_token *tok, t_shell *shell);
+void	add_cmd(t_cmd **list, t_cmd *new);
+t_cmd	*parse_single_command(t_token **tok);
+void	execute_pipeline(t_cmd *cmds, t_shell *shell);
+
+#endif

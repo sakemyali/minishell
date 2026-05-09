@@ -1,0 +1,12 @@
+# Build artifacts
+minishell
+*.o
+*.a
+
+# libft build leftovers
+libft/*.o
+libft/libft.a
+
+# Editor / OS cruft
+.DS_Store
+*.swp
