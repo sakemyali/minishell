@@ -16,7 +16,7 @@ LIBFT = libft/libft.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRC = main.c
+SRC = main.c minishell_loop.c minishell_loop_utils.c
 
 OBJ = $(SRC:.c=.o)
 
