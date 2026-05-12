@@ -91,5 +91,16 @@ t_cmd	*parse_pipeline(t_token *tok, t_shell *shell);
 void	add_cmd(t_cmd **list, t_cmd *new);
 t_cmd	*parse_single_command(t_token **tok);
 void	execute_pipeline(t_cmd *cmds, t_shell *shell);
+int		is_builtin(char *cmd);
+int		exec_builtin(t_cmd *cmd, t_shell *shell);
+int		builtin_echo(t_cmd *cmd, t_shell *shell);
+int		builtin_pwd(t_cmd *cmd, t_shell *shell);
+int		builtin_cd(t_cmd *cmd, t_shell *shell);
+int		builtin_export(t_cmd *cmd, t_shell *shell);
+void	exec_pipeline_fork(t_cmd *cmds, t_shell *shell);
+int		builtin_unset(t_cmd *cmd, t_shell *shell);
+int		builtin_env(t_cmd *cmd, t_shell *shell);
+int		builtin_exit(t_cmd *cmd, t_shell *shell);
+void	minishell_loop(t_shell *shell);
 
 #endif
