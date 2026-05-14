@@ -1,0 +1,91 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parser.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yarikawa <yarikawa@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/04/27 19:21:58 by yarikawa          #+#    #+#             */
+/*   Updated: 2026/05/14 17:40:11 by yarikawa         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+int	is_redir(int type)
+{
+	return (type == T_REDIR_IN || type == T_REDIR_OUT
+		|| type == T_APPEND || type == T_HEREDOC);
+}
+
+int	handle_redir(t_token **tok, t_cmd *cmd)
+{
+	t_redir	*r;
+	int		type;
+	char	*file;
+
+	type = (*tok)->type;
+	*tok = (*tok)->next;
+	file = ft_strdup((*tok)->value);
+	r = new_redir(type, file);
+	add_redir(cmd, r);
+	*tok = (*tok)->next;
+	return (0);
+}
+
+t_cmd	*parse_single_command(t_token **tok)
+{
+	t_cmd	*cmd;
+
+	cmd = new_cmd();
+	if (!cmd)
+		return (NULL);
+	while (*tok && (*tok)->type != T_PIPE)
+	{
+		if ((*tok)->type == T_WORD)
+		{
+			if (!add_arg(cmd, (*tok)->value))
+				return (free_cmds(cmd), NULL);
+			*tok = (*tok)->next;
+		}
+		else if (is_redir((*tok)->type))
+		{
+			if (handle_redir(tok, cmd))
+				return (free_cmds(cmd), NULL);
+			continue ;
+		}
+		else
+			*tok = (*tok)->next;
+	}
+	if (!cmd->argv)
+		return (free_cmds(cmd), NULL);
+	return (cmd);
+}
+
+t_cmd	*parse_pipeline(t_token *tok, t_shell *shell)
+{
+	t_cmd	*cmd_list;
+	t_cmd	*cmd;
+
+	cmd_list = NULL;
+	if (!tok || tok->type == T_PIPE)
+	{
+		shell->last_status = 2;
+		write(2, "minishell: syntax error near unexpected token '|'\n", 50);
+		return (NULL);
+	}
+	while (tok)
+	{
+		cmd = parse_single_command(&tok);
+		if (!cmd)
+		{
+			free_cmds(cmd_list);
+			free_tokens(tok);
+			return (NULL);
+		}
+		add_cmd(&cmd_list, cmd);
+		if (tok && tok->type == T_PIPE)
+			tok = tok->next;
+	}
+	return (cmd_list);
+}

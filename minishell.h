@@ -102,5 +102,17 @@ int		builtin_unset(t_cmd *cmd, t_shell *shell);
 int		builtin_env(t_cmd *cmd, t_shell *shell);
 int		builtin_exit(t_cmd *cmd, t_shell *shell);
 void	minishell_loop(t_shell *shell);
+t_env	*init_env(char **envp);
+t_env	*env_new(char *key, char *value);
+void	env_add_back(t_env **env, t_env *new);
+t_env	*create_env_node(char *str);
+char	*ft_strdup(const char *src);
+int		ft_isdigit(int c);
+void	free_env_node(t_env *env);
+void	env_remove_one(t_env **env, char *key);
+void	env_set(t_env **env, char *key, char *value);
+int		ft_strcmp(char *s1, char *s2);
+void	print_export(t_env *env);
+char	*env_get(t_env *env, char *key);
 
 #endif
