@@ -114,5 +114,13 @@ void	env_set(t_env **env, char *key, char *value);
 int		ft_strcmp(char *s1, char *s2);
 void	print_export(t_env *env);
 char	*env_get(t_env *env, char *key);
+void	expand_cmd(t_cmd *cmd, t_shell *shell);
+char	*expand_var(char *str, t_shell *shell);
+char	*get_var_name(char *str, int *i);
+char	*str_join_free(char *s1, char *s2);
+char	*char_join(char *s, char c);
+char	*remove_quotes(char *str);
+void	sigint_prompt(int sig);
+char	**env_to_array(t_env *env);
 
 #endif
