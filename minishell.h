@@ -122,5 +122,16 @@ char	*char_join(char *s, char c);
 char	*remove_quotes(char *str);
 void	sigint_prompt(int sig);
 char	**env_to_array(t_env *env);
+char	*get_cmd_path(char *cmd, t_env *env);
+int		process_heredocs(t_cmd *cmds, t_shell *shell);
+void	free_cmds(t_cmd *cmds);
+t_redir	*new_redir(int type, char *file);
+void	add_redir(t_cmd *cmd, t_redir *redir);
+void	free_tokens(t_token *tokens);
+void	free_env(t_env *env);
+void	set_signal(int sig, void (*handler)(int));
+int		is_space(char c);
+void	setup_execution_signals(void);
+char	*read_input(void);
 
 #endif
