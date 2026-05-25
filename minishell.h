@@ -143,5 +143,10 @@ int		heredoc_child(char *limiter, int fd);
 int		open_heredoc_file(void);
 void	update_fds(int *in_fd, int *pipe_fd, t_cmd *cur);
 void	setup_prompt_signals(void);
+void	setup_child_signals(void);
+void	close_heredocs(t_redir *r);
+void	exec_child_process(t_cmd *cur, int in_fd, int *pipe_fd, t_shell *shell);
+char	*ft_strndup(const char *s, size_t n);
+void	free_split(char **arr);
 
 #endif
