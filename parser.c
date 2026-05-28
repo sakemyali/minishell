@@ -6,7 +6,7 @@
 /*   By: yarikawa <yarikawa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/27 19:21:58 by yarikawa          #+#    #+#             */
-/*   Updated: 2026/05/14 17:40:11 by yarikawa         ###   ########.fr       */
+/*   Updated: 2026/05/31 13:05:52 by yarikawa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,17 @@ int	handle_redir(t_token **tok, t_cmd *cmd)
 
 	type = (*tok)->type;
 	*tok = (*tok)->next;
+	if (!*tok || (*tok)->type != T_WORD)
+		return (1);
 	file = ft_strdup((*tok)->value);
+	if (!file)
+		return (1);
 	r = new_redir(type, file);
+	if (!r)
+	{
+		free(file);
+		return (1);
+	}
 	add_redir(cmd, r);
 	*tok = (*tok)->next;
 	return (0);
