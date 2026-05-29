@@ -6,7 +6,7 @@
 /*   By: yarikawa <yarikawa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/27 19:21:10 by yarikawa          #+#    #+#             */
-/*   Updated: 2026/05/16 12:33:08 by yarikawa         ###   ########.fr       */
+/*   Updated: 2026/04/29 11:05:40 by yarikawa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,7 @@ void	env_set(t_env **env, char *key, char *value)
 	{
 		if (!ft_strcmp(tmp->key, key))
 		{
+			free(tmp->value);
 			if (value)
 				tmp->value = ft_strdup(value);
 			else
