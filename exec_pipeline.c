@@ -6,7 +6,7 @@
 /*   By: yarikawa <yarikawa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/27 19:21:13 by yarikawa          #+#    #+#             */
-/*   Updated: 2026/05/27 16:08:50 by yarikawa         ###   ########.fr       */
+/*   Updated: 2026/05/09 14:57:22 by yarikawa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,22 @@
 
 void	update_status(int status, t_shell *shell)
 {
+	int	sig;
+
 	if (WIFEXITED(status))
 		shell->last_status = WEXITSTATUS(status);
+	else if (WIFSIGNALED(status))
+	{
+		sig = WTERMSIG(status);
+		shell->last_status = 128 + sig;
+		if (sig == SIGINT)
+			write(1, "\n", 1);
+		else if (sig == SIGQUIT)
+		{
+			write(1, "\n", 1);
+			write(1, "Quit (core dumped)\n", 19);
+		}
+	}
 }
 
 void	wait_pipeline(pid_t last_pid, t_shell *shell)

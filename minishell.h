@@ -148,5 +148,8 @@ void	close_heredocs(t_redir *r);
 void	exec_child_process(t_cmd *cur, int in_fd, int *pipe_fd, t_shell *shell);
 char	*ft_strndup(const char *s, size_t n);
 void	free_split(char **arr);
+void	apply_redirections(t_cmd *cmd);
+int		add_arg(t_cmd *cmd, char *value);
+int		export_var(t_shell *shell, char *str);
 
 #endif
