@@ -6,7 +6,7 @@
 /*   By: yarikawa <yarikawa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/27 19:21:13 by yarikawa          #+#    #+#             */
-/*   Updated: 2026/05/09 14:57:22 by yarikawa         ###   ########.fr       */
+/*   Updated: 2026/05/30 16:11:56 by yarikawa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,7 @@ void	update_status(int status, t_shell *shell)
 		if (sig == SIGINT)
 			write(1, "\n", 1);
 		else if (sig == SIGQUIT)
-		{
-			write(1, "\n", 1);
 			write(1, "Quit (core dumped)\n", 19);
-		}
 	}
 }
 
