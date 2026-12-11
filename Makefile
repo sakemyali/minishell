@@ -16,7 +16,7 @@ LIBFT = libft/libft.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRC = main.c tokenizer.c tokenizer_utils.c \
+SRC = main.c banner.c tokenizer.c tokenizer_utils.c \
       parser.c parser_utils.c \
       execute_pipeline.c exec_pipeline.c exec_utils.c exec_child.c \
       builtin.c builtin_echo.c builtin_cd.c builtin_pwd.c builtin_exit.c builtin_export.c builtin_unset.c builtin_env.c builtin_export_utils.c \

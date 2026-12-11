@@ -151,5 +151,6 @@ void	free_split(char **arr);
 void	apply_redirections(t_cmd *cmd);
 int		add_arg(t_cmd *cmd, char *value);
 int		export_var(t_shell *shell, char *str);
+void	print_banner(void);
 
 #endif

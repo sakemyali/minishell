@@ -46,6 +46,8 @@ int	main(int argc, char **argv, char **envp)
 	shell.last_status = 0;
 	shell.should_exit = 0;
 	shell.current_cmds = 0;
+	if (isatty(STDIN_FILENO) && isatty(STDOUT_FILENO))
+		print_banner();
 	minishell_loop(&shell);
 	free_env(shell.env);
 	rl_clear_history();
