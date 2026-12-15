@@ -1,0 +1,4 @@
+exit 1 a
+echo $?
+exit abc 1
+echo never

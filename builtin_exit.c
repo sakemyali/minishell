@@ -48,6 +48,11 @@ int	builtin_exit(t_cmd *cmd, t_shell *shell)
 		shell->should_exit = 1;
 		return (2);
 	}
+	if (cmd->argv[1] && cmd->argv[2])
+	{
+		write(2, "exit: too many arguments\n", 25);
+		return (1);
+	}
 	shell->should_exit = 1;
 	shell->last_status = status;
 	return (status);
