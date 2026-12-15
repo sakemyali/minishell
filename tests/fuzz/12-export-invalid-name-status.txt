@@ -1,0 +1,3 @@
+export FZ-B=x FZ_NEW=1
+echo $? $FZ_NEW
+export 1
