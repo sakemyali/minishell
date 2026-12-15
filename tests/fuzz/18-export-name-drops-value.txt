@@ -1,0 +1,9 @@
+export FZ_NEW=1
+export FZ_NEW
+echo $FZ_NEW
+export FZ_A FZ_EMPTY
+env | grep FZ_ | sort
+export FZ_ZZ
+export FZ_ZY=
+export FZ_ZY
+export | grep FZ_Z | sort
