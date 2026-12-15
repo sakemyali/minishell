@@ -53,6 +53,8 @@ char	*get_cmd_path(char *cmd, t_env *env)
 	char	*path_env;
 	char	*full;
 
+	if (!cmd[0])
+		return (NULL);
 	if (ft_strchr(cmd, '/'))
 		return (ft_strdup(cmd));
 	path_env = env_get(env, "PATH");

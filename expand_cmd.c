@@ -57,6 +57,26 @@ void	remove_empty_args(t_cmd *cmd)
 	cmd->argv[j] = NULL;
 }
 
+static int	mark_quoted(t_cmd *cmd)
+{
+	int	i;
+
+	i = 0;
+	while (cmd->argv && cmd->argv[i])
+		i++;
+	cmd->quoted = ft_calloc(i + 1, sizeof(int));
+	if (!cmd->quoted)
+		return (1);
+	i = 0;
+	while (cmd->argv && cmd->argv[i])
+	{
+		cmd->quoted[i] = (ft_strchr(cmd->argv[i], '\'') != NULL
+				|| ft_strchr(cmd->argv[i], '"') != NULL);
+		i++;
+	}
+	return (0);
+}
+
 void	expand_cmd(t_cmd *cmd, t_shell *shell)
 {
 	int		i;
@@ -64,6 +84,8 @@ void	expand_cmd(t_cmd *cmd, t_shell *shell)
 
 	while (cmd)
 	{
+		if (mark_quoted(cmd))
+			return ;
 		i = 0;
 		while (cmd->argv && cmd->argv[i])
 		{
