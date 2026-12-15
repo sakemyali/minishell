@@ -22,7 +22,7 @@ char	*expand_var(char *str, t_shell *shell)
 	result = ft_strdup("");
 	while (str[st.i])
 	{
-		if (handle_quote(str, &st.i, &st.quote, &result))
+		if (handle_quote(str, &st.i, &st.quote))
 			continue ;
 		else if (handle_dollar(str, &st, shell, &result))
 			continue ;
@@ -60,7 +60,6 @@ void	remove_empty_args(t_cmd *cmd)
 void	expand_cmd(t_cmd *cmd, t_shell *shell)
 {
 	int		i;
-	char	*tmp;
 	char	*expanded;
 
 	while (cmd)
@@ -73,9 +72,6 @@ void	expand_cmd(t_cmd *cmd, t_shell *shell)
 				return ;
 			free(cmd->argv[i]);
 			cmd->argv[i] = expanded;
-			tmp = remove_quotes(cmd->argv[i]);
-			free(cmd->argv[i]);
-			cmd->argv[i] = tmp;
 			i++;
 		}
 		remove_empty_args(cmd);

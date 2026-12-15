@@ -134,7 +134,7 @@ int		is_space(char c);
 void	setup_execution_signals(void);
 char	*read_input(void);
 int		process_line(char *line, t_shell *shell);
-int		handle_quote(char *str, int *i, char *quote, char **result);
+int		handle_quote(char *str, int *i, char *quote);
 int		handle_exit_status(int *i, t_shell *shell, char **result);
 int		handle_variable(char *str, int *i, t_shell *shell, char **result);
 int		handle_dollar(char *str, t_expand *st, t_shell *shell, char **result);
