@@ -52,7 +52,7 @@ static void	execute_command(t_cmd *cmd, t_shell *shell)
 	char	**envp;
 
 	if (!cmd || !cmd->argv || !cmd->argv[0])
-		exit(127);
+		exit(0);
 	if (is_builtin(cmd->argv[0]))
 		exit(exec_builtin(cmd, shell));
 	envp = env_to_array(shell->env);

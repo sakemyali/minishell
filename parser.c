@@ -66,7 +66,7 @@ t_cmd	*parse_single_command(t_token **tok)
 		else
 			*tok = (*tok)->next;
 	}
-	if (!cmd->argv)
+	if (!cmd->argv && !cmd->redir)
 		return (free_cmds(cmd), NULL);
 	return (cmd);
 }

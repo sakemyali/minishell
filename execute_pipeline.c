@@ -21,7 +21,8 @@ void	execute_pipeline(t_cmd *cmds, t_shell *shell)
 {
 	if (!cmds)
 		return ;
-	if (!cmds->next && is_builtin(cmds->argv[0]) && !has_redir(cmds))
+	if (!cmds->next && cmds->argv && is_builtin(cmds->argv[0])
+		&& !has_redir(cmds))
 		shell->last_status = exec_builtin(cmds, shell);
 	else
 		exec_pipeline_fork(cmds, shell);

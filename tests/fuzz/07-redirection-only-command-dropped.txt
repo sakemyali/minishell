@@ -1,0 +1,6 @@
+> o1
+< in.txt
+echo $?
+>> o2 | echo a
+$FZ_EMPTY > o3
+echo $?
