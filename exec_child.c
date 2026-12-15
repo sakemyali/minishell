@@ -30,7 +30,10 @@ static void	setup_child_io(t_cmd *cmd, int in_fd, int *pipe_fd)
 
 static void	exec_error(char *path, char **envp, char *cmd_name)
 {
-	if (errno == ENOENT)
+	int	err;
+
+	err = errno;
+	if (err == ENOENT)
 	{
 		write(2, cmd_name, ft_strlen(cmd_name));
 		write(2, ": No such file or directory\n", 28);
@@ -41,7 +44,7 @@ static void	exec_error(char *path, char **envp, char *cmd_name)
 	perror(cmd_name);
 	free(path);
 	free_split(envp);
-	if (errno == EACCES || errno == EISDIR)
+	if (err == EACCES || err == EISDIR)
 		exit(126);
 	exit(1);
 }
