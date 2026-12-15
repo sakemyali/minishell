@@ -89,7 +89,6 @@ t_cmd	*parse_pipeline(t_token *tok, t_shell *shell)
 		if (!cmd)
 		{
 			free_cmds(cmd_list);
-			free_tokens(tok);
 			return (NULL);
 		}
 		add_cmd(&cmd_list, cmd);
