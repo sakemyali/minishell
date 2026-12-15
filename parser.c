@@ -71,6 +71,20 @@ t_cmd	*parse_single_command(t_token **tok)
 	return (cmd);
 }
 
+static t_cmd	*syntax_error(t_token *tok, t_shell *shell)
+{
+	char	*near;
+
+	near = "newline";
+	if (tok)
+		near = tok->value;
+	write(2, "minishell: syntax error near unexpected token `", 47);
+	write(2, near, ft_strlen(near));
+	write(2, "'\n", 2);
+	shell->last_status = 2;
+	return (NULL);
+}
+
 t_cmd	*parse_pipeline(t_token *tok, t_shell *shell)
 {
 	t_cmd	*cmd_list;
@@ -78,22 +92,19 @@ t_cmd	*parse_pipeline(t_token *tok, t_shell *shell)
 
 	cmd_list = NULL;
 	if (!tok || tok->type == T_PIPE)
-	{
-		shell->last_status = 2;
-		write(2, "minishell: syntax error near unexpected token '|'\n", 50);
-		return (NULL);
-	}
+		return (syntax_error(tok, shell));
 	while (tok)
 	{
 		cmd = parse_single_command(&tok);
 		if (!cmd)
-		{
-			free_cmds(cmd_list);
-			return (NULL);
-		}
+			return (free_cmds(cmd_list), syntax_error(tok, shell));
 		add_cmd(&cmd_list, cmd);
 		if (tok && tok->type == T_PIPE)
+		{
 			tok = tok->next;
+			if (!tok || tok->type == T_PIPE)
+				return (free_cmds(cmd_list), syntax_error(tok, shell));
+		}
 	}
 	return (cmd_list);
 }
