@@ -27,6 +27,19 @@ void	free_split(char **arr)
 	free(arr);
 }
 
+static int	is_runnable(char *path)
+{
+	int	fd;
+
+	if (access(path, X_OK) != 0)
+		return (0);
+	fd = open(path, O_RDONLY | O_DIRECTORY);
+	if (fd < 0)
+		return (1);
+	close(fd);
+	return (0);
+}
+
 static char	*search_path(char **paths, char *cmd)
 {
 	char	*tmp;
@@ -39,7 +52,7 @@ static char	*search_path(char **paths, char *cmd)
 		tmp = ft_strjoin(paths[i], "/");
 		full = ft_strjoin(tmp, cmd);
 		free(tmp);
-		if (access(full, X_OK) == 0)
+		if (is_runnable(full))
 			return (full);
 		free(full);
 		i++;
