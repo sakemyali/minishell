@@ -77,6 +77,25 @@ static int	mark_quoted(t_cmd *cmd)
 	return (0);
 }
 
+static int	expand_redirs(t_redir *r, t_shell *shell)
+{
+	char	*done;
+
+	while (r)
+	{
+		if (r->type == T_HEREDOC)
+			done = remove_quotes(r->file);
+		else
+			done = expand_var(r->file, shell);
+		if (!done)
+			return (1);
+		free(r->file);
+		r->file = done;
+		r = r->next;
+	}
+	return (0);
+}
+
 void	expand_cmd(t_cmd *cmd, t_shell *shell)
 {
 	int		i;
@@ -84,7 +103,7 @@ void	expand_cmd(t_cmd *cmd, t_shell *shell)
 
 	while (cmd)
 	{
-		if (mark_quoted(cmd))
+		if (mark_quoted(cmd) || expand_redirs(cmd->redir, shell))
 			return ;
 		i = 0;
 		while (cmd->argv && cmd->argv[i])
@@ -99,33 +118,4 @@ void	expand_cmd(t_cmd *cmd, t_shell *shell)
 		remove_empty_args(cmd);
 		cmd = cmd->next;
 	}
-}
-
-char	*remove_quotes(char *str)
-{
-	int		i;
-	int		j;
-	char	*res;
-	char	quote;
-
-	i = 0;
-	j = 0;
-	quote = 0;
-	res = malloc(ft_strlen(str) + 1);
-	if (!res)
-		return (NULL);
-	while (str[i])
-	{
-		if ((str[i] == '\'' || str[i] == '"') && quote == 0)
-			quote = str[i++];
-		else if (str[i] == quote)
-		{
-			quote = 0;
-			i++;
-		}
-		else
-			res[j++] = str[i++];
-	}
-	res[j] = '\0';
-	return (res);
 }

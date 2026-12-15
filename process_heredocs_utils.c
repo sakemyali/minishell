@@ -80,3 +80,32 @@ int	open_heredoc_file(int *rfd)
 		fd = try_open(i++, rfd);
 	return (fd);
 }
+
+char	*remove_quotes(char *str)
+{
+	int		i;
+	int		j;
+	char	*res;
+	char	quote;
+
+	i = 0;
+	j = 0;
+	quote = 0;
+	res = malloc(ft_strlen(str) + 1);
+	if (!res)
+		return (NULL);
+	while (str[i])
+	{
+		if ((str[i] == '\'' || str[i] == '"') && quote == 0)
+			quote = str[i++];
+		else if (str[i] == quote)
+		{
+			quote = 0;
+			i++;
+		}
+		else
+			res[j++] = str[i++];
+	}
+	res[j] = '\0';
+	return (res);
+}

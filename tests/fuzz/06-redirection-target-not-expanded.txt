@@ -1,0 +1,7 @@
+echo hi > "o 1"
+echo a >> $FZ_A
+cat < 'in.txt' "$FZ_A"
+cat << "E"
+$FZ_A x
+E
+echo after
