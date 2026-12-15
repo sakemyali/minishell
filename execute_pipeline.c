@@ -12,18 +12,33 @@
 
 #include "minishell.h"
 
-int	has_redir(t_cmd *cmd)
+static int	run_builtin_here(t_cmd *cmd, t_shell *shell)
 {
-	return (cmd->redir != NULL);
+	int	saved_in;
+	int	saved_out;
+	int	status;
+
+	if (!cmd->redir)
+		return (exec_builtin(cmd, shell));
+	saved_in = dup(STDIN_FILENO);
+	saved_out = dup(STDOUT_FILENO);
+	status = 1;
+	if (!apply_redirections(cmd))
+		status = exec_builtin(cmd, shell);
+	fflush(stdout);
+	dup2(saved_in, STDIN_FILENO);
+	dup2(saved_out, STDOUT_FILENO);
+	close(saved_in);
+	close(saved_out);
+	return (status);
 }
 
 void	execute_pipeline(t_cmd *cmds, t_shell *shell)
 {
 	if (!cmds)
 		return ;
-	if (!cmds->next && cmds->argv && is_builtin(cmds->argv[0])
-		&& !has_redir(cmds))
-		shell->last_status = exec_builtin(cmds, shell);
+	if (!cmds->next && cmds->argv && is_builtin(cmds->argv[0]))
+		shell->last_status = run_builtin_here(cmds, shell);
 	else
 		exec_pipeline_fork(cmds, shell);
 }

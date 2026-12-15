@@ -25,7 +25,8 @@ static void	setup_child_io(t_cmd *cmd, int in_fd, int *pipe_fd)
 		close(pipe_fd[0]);
 		close(pipe_fd[1]);
 	}
-	apply_redirections(cmd);
+	if (apply_redirections(cmd))
+		exit(1);
 }
 
 static void	exec_error(char *path, char **envp, char *cmd_name)

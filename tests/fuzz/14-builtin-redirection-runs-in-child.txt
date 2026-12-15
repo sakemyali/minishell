@@ -1,0 +1,10 @@
+export FZ_NEW=1 > o1
+echo $FZ_NEW
+cd sub > o2
+pwd
+pwd > o3
+cat o3
+export FZ_X=2 < nope
+echo $? $FZ_X
+exit 3 > o4
+echo never
