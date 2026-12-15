@@ -51,6 +51,8 @@ int	builtin_exit(t_cmd *cmd, t_shell *shell)
 	if (cmd->argv[1] && cmd->argv[2])
 	{
 		write(2, "exit: too many arguments\n", 25);
+		if (shell->last_status && !shell->current_cmds->next)
+			return (shell->last_status);
 		return (1);
 	}
 	shell->should_exit = 1;
