@@ -51,5 +51,5 @@ int	main(int argc, char **argv, char **envp)
 	minishell_loop(&shell);
 	free_env(shell.env);
 	rl_clear_history();
-	return (0);
+	return (shell.last_status);
 }
