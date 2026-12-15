@@ -12,23 +12,28 @@
 
 #include "minishell.h"
 
-static int	is_numeric(char *str)
+static int	parse_status(char *str, int *status)
 {
-	int	i;
+	unsigned long	n;
+	unsigned long	limit;
+	int				i;
 
-	if (!str || !str[0])
-		return (0);
-	i = 0;
-	if (str[i] == '+' || str[i] == '-')
-		i++;
+	i = (str[0] == '+' || str[0] == '-');
+	limit = 9223372036854775807UL + (str[0] == '-');
 	if (!str[i])
 		return (0);
+	n = 0;
 	while (str[i])
 	{
 		if (!ft_isdigit(str[i]))
 			return (0);
-		i++;
+		if (n > (limit - (str[i] - '0')) / 10)
+			return (0);
+		n = n * 10 + (str[i++] - '0');
 	}
+	if (str[0] == '-')
+		n = 0 - n;
+	*status = (unsigned char)n;
 	return (1);
 }
 
@@ -36,16 +41,13 @@ int	builtin_exit(t_cmd *cmd, t_shell *shell)
 {
 	int	status;
 
-	if (cmd->argv[1] && !is_numeric(cmd->argv[1]))
+	status = shell->last_status;
+	if (cmd->argv[1] && !parse_status(cmd->argv[1], &status))
 	{
 		write(2, "exit: numeric argument required\n", 32);
 		shell->should_exit = 1;
 		return (2);
 	}
-	if (cmd->argv[1])
-		status = ft_atoi(cmd->argv[1]);
-	else
-		status = shell->last_status;
 	shell->should_exit = 1;
 	shell->last_status = status;
 	return (status);
