@@ -20,6 +20,7 @@ static int	run_heredoc(t_redir *redir, int fd, int *status)
 	pid = fork();
 	if (pid < 0)
 	{
+		close(fd);
 		set_signal(SIGINT, sigint_prompt);
 		return (1);
 	}
@@ -53,19 +54,18 @@ static int	check_heredoc_status(int status, t_shell *shell)
 static int	process_one_heredoc(t_redir *r, t_shell *shell)
 {
 	int	fd;
+	int	rfd;
 	int	status;
 
-	fd = open_heredoc_file();
+	fd = open_heredoc_file(&rfd);
 	if (fd < 0)
 		return (1);
-	if (run_heredoc(r, fd, &status))
+	if (run_heredoc(r, fd, &status) || check_heredoc_status(status, shell))
+	{
+		close(rfd);
 		return (1);
-	if (check_heredoc_status(status, shell))
-		return (1);
-	fd = open("/tmp/.heredoc", O_RDONLY);
-	if (fd < 0)
-		return (1);
-	r->heredoc_fd = fd;
+	}
+	r->heredoc_fd = rfd;
 	r->type = T_REDIR_IN;
 	return (0);
 }

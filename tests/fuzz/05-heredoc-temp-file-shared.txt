@@ -1,0 +1,6 @@
+cat << A > o1 | cat << B > o2
+one
+A
+two
+B
+cat o1 o2

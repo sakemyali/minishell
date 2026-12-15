@@ -140,7 +140,7 @@ int		handle_variable(char *str, int *i, t_shell *shell, char **result);
 int		handle_dollar(char *str, t_expand *st, t_shell *shell, char **result);
 void	heredoc_sigint(int sig);
 int		heredoc_child(char *limiter, int fd);
-int		open_heredoc_file(void);
+int		open_heredoc_file(int *rfd);
 void	update_fds(int *in_fd, int *pipe_fd, t_cmd *cur);
 void	setup_prompt_signals(void);
 void	setup_child_signals(void);
