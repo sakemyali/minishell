@@ -17,6 +17,8 @@ char	*get_var_name(char *str, int *i)
 	int	start;
 
 	start = *i;
+	if (ft_isdigit(str[*i]))
+		return (ft_substr(str, (*i)++, 1));
 	if (!(ft_isalpha(str[*i]) || str[*i] == '_'))
 		return (ft_strdup(""));
 	(*i)++;
