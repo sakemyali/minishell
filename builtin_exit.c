@@ -12,25 +12,33 @@
 
 #include "minishell.h"
 
+static char	*skip_space(char *s)
+{
+	while (*s == ' ' || (*s >= '\t' && *s <= '\r'))
+		s++;
+	return (s);
+}
+
 static int	parse_status(char *str, int *status)
 {
 	unsigned long	n;
 	unsigned long	limit;
 	int				i;
 
+	str = skip_space(str);
 	i = (str[0] == '+' || str[0] == '-');
 	limit = 9223372036854775807UL + (str[0] == '-');
-	if (!str[i])
+	if (!ft_isdigit(str[i]))
 		return (0);
 	n = 0;
-	while (str[i])
+	while (ft_isdigit(str[i]))
 	{
-		if (!ft_isdigit(str[i]))
-			return (0);
 		if (n > (limit - (str[i] - '0')) / 10)
 			return (0);
 		n = n * 10 + (str[i++] - '0');
 	}
+	if (*skip_space(str + i))
+		return (0);
 	if (str[0] == '-')
 		n = 0 - n;
 	*status = (unsigned char)n;
@@ -39,16 +47,20 @@ static int	parse_status(char *str, int *status)
 
 int	builtin_exit(t_cmd *cmd, t_shell *shell)
 {
-	int	status;
+	int		status;
+	char	**args;
 
 	status = shell->last_status;
-	if (cmd->argv[1] && !parse_status(cmd->argv[1], &status))
+	args = cmd->argv + 1;
+	if (args[0] && !ft_strcmp(args[0], "--"))
+		args++;
+	if (args[0] && !parse_status(args[0], &status))
 	{
 		write(2, "exit: numeric argument required\n", 32);
 		shell->should_exit = 1;
 		return (2);
 	}
-	if (cmd->argv[1] && cmd->argv[2])
+	if (args[0] && args[1])
 	{
 		write(2, "exit: too many arguments\n", 25);
 		if (shell->last_status && !shell->current_cmds->next)
