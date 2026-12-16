@@ -1,0 +1,3 @@
+cat << E | ls /proc/self/fd
+x
+E

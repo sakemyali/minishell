@@ -76,6 +76,15 @@ static void	execute_command(t_cmd *cmd, t_shell *shell)
 
 static void	exec_child(t_cmd *cmd, int in_fd, int *pipe_fd, t_shell *shell)
 {
+	t_cmd	*other;
+
+	other = shell->current_cmds;
+	while (other)
+	{
+		if (other != cmd)
+			close_heredocs(other->redir);
+		other = other->next;
+	}
 	setup_child_io(cmd, in_fd, pipe_fd);
 	execute_command(cmd, shell);
 }
