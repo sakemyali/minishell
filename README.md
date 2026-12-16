@@ -51,6 +51,8 @@ R=$(brew --prefix readline)
 CPATH=$R/include LIBRARY_PATH=$R/lib make
 ```
 
-## Regression cases
+## Fuzzer and regression cases
 
-`tests/fuzz/` holds the inputs that showed the bugs fixed after e72366d, numbered by fix. Most were found by a differential fuzzer that compares this shell with bash, and 21, 22 and 24 by a code review. Each is fed to the shell on stdin. Some use variables and files that the fuzzer sets up.
+[`fuzzer/`](fuzzer/README.md) is a differential fuzzer. It generates shell input, runs it through this shell and through bash, and reports crashes, sanitizer errors and differences. Its README lists the bugs it found, with the cause of each.
+
+`tests/fuzz/` holds the inputs that showed those bugs, numbered by fix. Bugs 21, 22 and 24 came from a code review. With Docker on Linux, `./fuzzer/fuzz.sh corpus .` runs them all against bash.

@@ -154,9 +154,9 @@ here, or a directory made by `trees` for an older build.
     ./fuzz.sh probe     <minishell-src> <command>
 
 `trees` writes the base as `f0` and one source tree per later commit that
-changes the C code or the Makefile as `f1` to `fN`. `attribute` reads the failures of a campaign run on
-`f0` under the same label. `probe` runs a command in the sandbox, for
-checking it.
+changes the C code or the Makefile as `f1` to `fN`. `attribute` reads
+the failures of a campaign run on `f0` under the same label. `probe`
+runs a command in the sandbox, for checking it.
 
 A case id such as `1:3` is the seed and the index; `replay` regenerates
 that exact case. A campaign writes to `results/<label>/`:
