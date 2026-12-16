@@ -24,7 +24,7 @@
 # include <readline/history.h>
 # include <errno.h>
 # include <ctype.h>
-# include "libft/libft.h"
+# include "libft.h"
 
 extern volatile sig_atomic_t	g_signal;
 
