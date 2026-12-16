@@ -1,0 +1,5 @@
+cd sub
+echo $PWD
+cd ..
+echo $PWD
+env | grep PWD
