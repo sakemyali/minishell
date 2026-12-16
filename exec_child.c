@@ -25,12 +25,16 @@ static void	setup_child_io(t_cmd *cmd, int in_fd, int *pipe_fd)
 		close(pipe_fd[0]);
 		close(pipe_fd[1]);
 	}
-	apply_redirections(cmd);
+	if (apply_redirections(cmd))
+		exit(1);
 }
 
 static void	exec_error(char *path, char **envp, char *cmd_name)
 {
-	if (errno == ENOENT)
+	int	err;
+
+	err = errno;
+	if (err == ENOENT)
 	{
 		write(2, cmd_name, ft_strlen(cmd_name));
 		write(2, ": No such file or directory\n", 28);
@@ -41,7 +45,7 @@ static void	exec_error(char *path, char **envp, char *cmd_name)
 	perror(cmd_name);
 	free(path);
 	free_split(envp);
-	if (errno == EACCES || errno == EISDIR)
+	if (err == EACCES || err == EISDIR)
 		exit(126);
 	exit(1);
 }
@@ -52,7 +56,7 @@ static void	execute_command(t_cmd *cmd, t_shell *shell)
 	char	**envp;
 
 	if (!cmd || !cmd->argv || !cmd->argv[0])
-		exit(127);
+		exit(0);
 	if (is_builtin(cmd->argv[0]))
 		exit(exec_builtin(cmd, shell));
 	envp = env_to_array(shell->env);
@@ -72,6 +76,15 @@ static void	execute_command(t_cmd *cmd, t_shell *shell)
 
 static void	exec_child(t_cmd *cmd, int in_fd, int *pipe_fd, t_shell *shell)
 {
+	t_cmd	*other;
+
+	other = shell->current_cmds;
+	while (other)
+	{
+		if (other != cmd)
+			close_heredocs(other->redir);
+		other = other->next;
+	}
 	setup_child_io(cmd, in_fd, pipe_fd);
 	execute_command(cmd, shell);
 }

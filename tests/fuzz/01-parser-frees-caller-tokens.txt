@@ -1,0 +1,4 @@
+ls || wc
+echo > |
+echo hi | | wc
+<<<

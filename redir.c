@@ -40,7 +40,7 @@ void	add_redir(t_cmd *cmd, t_redir *redir)
 	tmp->next = redir;
 }
 
-void	handle_input_redir(t_redir *r)
+int	handle_input_redir(t_redir *r)
 {
 	int	fd;
 
@@ -48,21 +48,23 @@ void	handle_input_redir(t_redir *r)
 		fd = r->heredoc_fd;
 	else
 		fd = open(r->file, O_RDONLY);
+	r->heredoc_fd = -1;
 	if (fd < 0)
 	{
 		perror(r->file);
-		exit(1);
+		return (1);
 	}
 	if (dup2(fd, STDIN_FILENO) < 0)
 	{
 		perror("dup2");
 		close(fd);
-		exit(1);
+		return (1);
 	}
 	close(fd);
+	return (0);
 }
 
-void	handle_output_redir(t_redir *r)
+int	handle_output_redir(t_redir *r)
 {
 	int	fd;
 
@@ -73,28 +75,32 @@ void	handle_output_redir(t_redir *r)
 	if (fd < 0)
 	{
 		perror(r->file);
-		exit(1);
+		return (1);
 	}
 	if (dup2(fd, STDOUT_FILENO) < 0)
 	{
 		perror("dup2");
 		close(fd);
-		exit(1);
+		return (1);
 	}
 	close(fd);
+	return (0);
 }
 
-void	apply_redirections(t_cmd *cmd)
+int	apply_redirections(t_cmd *cmd)
 {
 	t_redir	*r;
+	int		failed;
 
 	r = cmd->redir;
-	while (r)
+	failed = 0;
+	while (r && !failed)
 	{
 		if (r->type == T_REDIR_IN)
-			handle_input_redir(r);
+			failed = handle_input_redir(r);
 		else if (r->type == T_REDIR_OUT || r->type == T_APPEND)
-			handle_output_redir(r);
+			failed = handle_output_redir(r);
 		r = r->next;
 	}
+	return (failed);
 }

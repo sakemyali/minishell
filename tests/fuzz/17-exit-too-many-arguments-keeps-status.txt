@@ -1,0 +1,8 @@
+nope
+exit 2 a
+echo $?
+ls nope
+exit 2 a
+echo $?
+nope | exit 2 a
+echo $?

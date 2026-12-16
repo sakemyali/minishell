@@ -12,13 +12,26 @@
 
 #include "minishell.h"
 
+static void	print_value(char *value)
+{
+	printf("=\"");
+	while (*value)
+	{
+		if (ft_strchr("\"\\$`", *value))
+			printf("\\");
+		printf("%c", *value);
+		value++;
+	}
+	printf("\"");
+}
+
 void	print_export(t_env *env)
 {
 	while (env)
 	{
 		printf("declare -x %s", env->key);
 		if (env->value)
-			printf("=\"%s\"", env->value);
+			print_value(env->value);
 		printf("\n");
 		env = env->next;
 	}

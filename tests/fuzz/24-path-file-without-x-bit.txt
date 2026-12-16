@@ -1,0 +1,5 @@
+export PATH=/work/box:/usr/bin:/bin
+plain.txt
+echo $?
+exe.sh
+echo $?

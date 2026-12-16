@@ -71,11 +71,16 @@ int	export_var(t_shell *shell, char *str)
 	char	*key;
 	char	*value;
 	int		has_equal;
+	t_env	*node;
 
 	has_equal = parse_key_value(str, &key, &value);
 	if (check_identifier(key, str, has_equal, value))
 		return (1);
-	env_set(&shell->env, key, value);
+	node = shell->env;
+	while (node && ft_strcmp(node->key, key))
+		node = node->next;
+	if (has_equal || !node)
+		env_set(&shell->env, key, value);
 	free_key_value(key, value, has_equal);
 	return (0);
 }

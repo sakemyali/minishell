@@ -1,0 +1,4 @@
+leak:libreadline.so
+leak:libtinfo.so
+leak:readline
+leak:add_history

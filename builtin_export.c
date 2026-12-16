@@ -15,6 +15,7 @@
 int	builtin_export(t_cmd *cmd, t_shell *shell)
 {
 	int	i;
+	int	status;
 
 	i = 0;
 	if (!cmd->argv[1])
@@ -23,10 +24,12 @@ int	builtin_export(t_cmd *cmd, t_shell *shell)
 		return (0);
 	}
 	i = 1;
+	status = 0;
 	while (cmd->argv[i])
 	{
-		export_var(shell, cmd->argv[i]);
+		if (export_var(shell, cmd->argv[i]))
+			status = 1;
 		i++;
 	}
-	return (0);
+	return (status);
 }

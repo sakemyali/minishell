@@ -22,7 +22,7 @@ char	*expand_var(char *str, t_shell *shell)
 	result = ft_strdup("");
 	while (str[st.i])
 	{
-		if (handle_quote(str, &st.i, &st.quote, &result))
+		if (handle_quote(str, &st.i, &st.quote))
 			continue ;
 		else if (handle_dollar(str, &st, shell, &result))
 			continue ;
@@ -57,14 +57,56 @@ void	remove_empty_args(t_cmd *cmd)
 	cmd->argv[j] = NULL;
 }
 
+static int	mark_quoted(t_cmd *cmd)
+{
+	int	i;
+
+	i = 0;
+	while (cmd->argv && cmd->argv[i])
+		i++;
+	cmd->quoted = ft_calloc(i + 1, sizeof(int));
+	if (!cmd->quoted)
+		return (1);
+	i = 0;
+	while (cmd->argv && cmd->argv[i])
+	{
+		cmd->quoted[i] = (ft_strchr(cmd->argv[i], '\'') != NULL
+				|| ft_strchr(cmd->argv[i], '"') != NULL);
+		i++;
+	}
+	return (0);
+}
+
+static int	expand_redirs(t_redir *r, t_shell *shell)
+{
+	char	*done;
+
+	while (r)
+	{
+		if (r->type == T_HEREDOC)
+			r->quoted = ft_strchr(r->file, '\'') || ft_strchr(r->file, '"');
+		if (r->type == T_HEREDOC)
+			done = remove_quotes(r->file);
+		else
+			done = expand_var(r->file, shell);
+		if (!done)
+			return (1);
+		free(r->file);
+		r->file = done;
+		r = r->next;
+	}
+	return (0);
+}
+
 void	expand_cmd(t_cmd *cmd, t_shell *shell)
 {
 	int		i;
-	char	*tmp;
 	char	*expanded;
 
 	while (cmd)
 	{
+		if (mark_quoted(cmd) || expand_redirs(cmd->redir, shell))
+			return ;
 		i = 0;
 		while (cmd->argv && cmd->argv[i])
 		{
@@ -73,41 +115,9 @@ void	expand_cmd(t_cmd *cmd, t_shell *shell)
 				return ;
 			free(cmd->argv[i]);
 			cmd->argv[i] = expanded;
-			tmp = remove_quotes(cmd->argv[i]);
-			free(cmd->argv[i]);
-			cmd->argv[i] = tmp;
 			i++;
 		}
 		remove_empty_args(cmd);
 		cmd = cmd->next;
 	}
-}
-
-char	*remove_quotes(char *str)
-{
-	int		i;
-	int		j;
-	char	*res;
-	char	quote;
-
-	i = 0;
-	j = 0;
-	quote = 0;
-	res = malloc(ft_strlen(str) + 1);
-	if (!res)
-		return (NULL);
-	while (str[i])
-	{
-		if ((str[i] == '\'' || str[i] == '"') && quote == 0)
-			quote = str[i++];
-		else if (str[i] == quote)
-		{
-			quote = 0;
-			i++;
-		}
-		else
-			res[j++] = str[i++];
-	}
-	res[j] = '\0';
-	return (res);
 }

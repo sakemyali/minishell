@@ -12,18 +12,17 @@
 
 #include "minishell.h"
 
-int	handle_quote(char *str, int *i, char *quote, char **result)
+int	handle_quote(char *str, int *i, char *quote)
 {
 	if ((str[*i] == '\'' || str[*i] == '"') && *quote == 0)
 	{
-		*quote = str[*i];
-		*result = char_join(*result, str[(*i)++]);
+		*quote = str[(*i)++];
 		return (1);
 	}
 	else if (str[*i] == *quote)
 	{
 		*quote = 0;
-		*result = char_join(*result, str[(*i)++]);
+		(*i)++;
 		return (1);
 	}
 	return (0);

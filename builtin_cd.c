@@ -46,6 +46,8 @@ int	builtin_cd(t_cmd *cmd, t_shell *shell)
 	char	cwd[4096];
 	char	*path;
 
+	if (cmd->argv[1] && cmd->argv[2])
+		return (write(2, "cd: too many arguments\n", 23), 1);
 	if (!getcwd(oldpwd, sizeof(oldpwd)))
 		oldpwd[0] = '\0';
 	path = cd_get_path(cmd, shell);

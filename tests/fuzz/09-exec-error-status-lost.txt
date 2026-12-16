@@ -1,0 +1,5 @@
+./plain.txt
+echo $?
+./sub
+echo $?
+$PWD

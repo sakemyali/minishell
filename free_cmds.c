@@ -47,6 +47,7 @@ void	free_cmds(t_cmd *cmds)
 			free(cmds->argv);
 		}
 		free_redirs(cmds->redir);
+		free(cmds->quoted);
 		free(cmds);
 		cmds = tmp;
 	}

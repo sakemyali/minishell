@@ -1,0 +1,3 @@
+echo "${FZ_Q}" $FZ_Q
+export FZ_NEW="a'b"
+echo $FZ_NEW "$FZ_NEW"

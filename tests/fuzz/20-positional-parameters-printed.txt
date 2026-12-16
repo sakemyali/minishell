@@ -1,0 +1,5 @@
+echo $1 x $9abc "$2"
+echo a$1b
+cat << E
+$1 $3z
+E

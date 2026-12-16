@@ -12,40 +12,61 @@
 
 #include "minishell.h"
 
-static int	is_numeric(char *str)
+static char	*skip_space(char *s)
 {
-	int	i;
+	while (*s == ' ' || (*s >= '\t' && *s <= '\r'))
+		s++;
+	return (s);
+}
 
-	if (!str || !str[0])
+static int	parse_status(char *str, int *status)
+{
+	unsigned long	n;
+	unsigned long	limit;
+	int				i;
+
+	str = skip_space(str);
+	i = (str[0] == '+' || str[0] == '-');
+	limit = 9223372036854775807UL + (str[0] == '-');
+	if (!ft_isdigit(str[i]))
 		return (0);
-	i = 0;
-	if (str[i] == '+' || str[i] == '-')
-		i++;
-	if (!str[i])
-		return (0);
-	while (str[i])
+	n = 0;
+	while (ft_isdigit(str[i]))
 	{
-		if (!ft_isdigit(str[i]))
+		if (n > (limit - (str[i] - '0')) / 10)
 			return (0);
-		i++;
+		n = n * 10 + (str[i++] - '0');
 	}
+	if (*skip_space(str + i))
+		return (0);
+	if (str[0] == '-')
+		n = 0 - n;
+	*status = (unsigned char)n;
 	return (1);
 }
 
 int	builtin_exit(t_cmd *cmd, t_shell *shell)
 {
-	int	status;
+	int		status;
+	char	**args;
 
-	if (cmd->argv[1] && !is_numeric(cmd->argv[1]))
+	status = shell->last_status;
+	args = cmd->argv + 1;
+	if (args[0] && !ft_strcmp(args[0], "--"))
+		args++;
+	if (args[0] && !parse_status(args[0], &status))
 	{
 		write(2, "exit: numeric argument required\n", 32);
 		shell->should_exit = 1;
 		return (2);
 	}
-	if (cmd->argv[1])
-		status = ft_atoi(cmd->argv[1]);
-	else
-		status = shell->last_status;
+	if (args[0] && args[1])
+	{
+		write(2, "exit: too many arguments\n", 25);
+		if (shell->last_status && !shell->current_cmds->next)
+			return (shell->last_status);
+		return (1);
+	}
 	shell->should_exit = 1;
 	shell->last_status = status;
 	return (status);
