@@ -1,6 +1,7 @@
 # Build artifacts
 minishell
 *.o
+obj/
 *.a
 
 # libft build leftovers

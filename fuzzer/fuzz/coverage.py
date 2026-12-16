@@ -15,8 +15,23 @@ DATA = "/scratch/cov"
 def prepare():
     shutil.rmtree(DATA, ignore_errors=True)
     os.makedirs(DATA)
-    for gcno in glob.glob(BUILD + "/*.gcno"):
-        shutil.copy(gcno, DATA)
+    for gcno in glob.glob(BUILD + "/**/*.gcno", recursive=True):
+        dest = os.path.join(DATA, os.path.relpath(gcno, BUILD))
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copy(gcno, dest)
+
+
+def sources():
+    flat = glob.glob(BUILD + "/*.c")
+    nested = glob.glob(BUILD + "/src/**/*.c", recursive=True)
+    return sorted(flat + nested)
+
+
+def object_dir(src):
+    rel = os.path.relpath(os.path.dirname(src), BUILD)
+    if rel == ".":
+        return DATA
+    return os.path.join(DATA, "obj", os.path.relpath(rel, "src"))
 
 
 def run_cov(script):
@@ -30,9 +45,9 @@ def measure():
     lines = [0, 0]
     branches = [0, 0]
     unrun = []
-    for src in sorted(glob.glob(BUILD + "/*.c")):
+    for src in sources():
         out = subprocess.run(["gcov", "--json-format", "--stdout", "-b",
-                              "-o", DATA, src], capture_output=True,
+                              "-o", object_dir(src), src], capture_output=True,
                              text=True, cwd=DATA).stdout
         for doc in out.splitlines():
             for f in json.loads(doc)["files"]:
