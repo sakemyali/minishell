@@ -31,33 +31,38 @@ static int	is_runnable(char *path)
 {
 	int	fd;
 
-	if (access(path, X_OK) != 0)
-		return (0);
 	fd = open(path, O_RDONLY | O_DIRECTORY);
-	if (fd < 0)
+	if (fd >= 0)
+		return (close(fd), 0);
+	if (access(path, X_OK) == 0)
 		return (1);
-	close(fd);
-	return (0);
+	return (2 * (access(path, F_OK) == 0));
 }
 
 static char	*search_path(char **paths, char *cmd)
 {
 	char	*tmp;
 	char	*full;
+	char	*denied;
 	int		i;
+	int		r;
 
 	i = 0;
-	while (paths[i])
+	denied = NULL;
+	while (paths[i++])
 	{
-		tmp = ft_strjoin(paths[i], "/");
+		tmp = ft_strjoin(paths[i - 1], "/");
 		full = ft_strjoin(tmp, cmd);
 		free(tmp);
-		if (is_runnable(full))
-			return (full);
-		free(full);
-		i++;
+		r = is_runnable(full);
+		if (r == 1)
+			return (free(denied), full);
+		if (r == 2 && !denied)
+			denied = full;
+		else
+			free(full);
 	}
-	return (NULL);
+	return (denied);
 }
 
 char	*get_cmd_path(char *cmd, t_env *env)
