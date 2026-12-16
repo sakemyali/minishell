@@ -24,3 +24,20 @@ char	*get_var_name(char *str, int *i)
 		(*i)++;
 	return (ft_substr(str, start, *i - start));
 }
+
+char	*expand_heredoc_line(char *line, t_shell *shell)
+{
+	t_expand	st;
+	char		*result;
+
+	st.i = 0;
+	st.quote = 0;
+	result = ft_strdup("");
+	while (result && line[st.i])
+	{
+		if (!handle_dollar(line, &st, shell, &result))
+			result = char_join(result, line[st.i++]);
+	}
+	free(line);
+	return (result);
+}

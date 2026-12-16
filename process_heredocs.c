@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-static int	run_heredoc(t_redir *redir, int fd, int *status)
+static int	run_heredoc(t_redir *redir, int fd, int *status, t_shell *shell)
 {
 	pid_t	pid;
 
@@ -28,7 +28,7 @@ static int	run_heredoc(t_redir *redir, int fd, int *status)
 	{
 		set_signal(SIGINT, heredoc_sigint);
 		set_signal(SIGQUIT, SIG_IGN);
-		heredoc_child(redir->file, fd);
+		heredoc_child(redir, fd, shell);
 	}
 	close(fd);
 	waitpid(pid, status, 0);
@@ -60,7 +60,8 @@ static int	process_one_heredoc(t_redir *r, t_shell *shell)
 	fd = open_heredoc_file(&rfd);
 	if (fd < 0)
 		return (1);
-	if (run_heredoc(r, fd, &status) || check_heredoc_status(status, shell))
+	if (run_heredoc(r, fd, &status, shell)
+		|| check_heredoc_status(status, shell))
 	{
 		close(rfd);
 		return (1);

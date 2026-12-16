@@ -49,6 +49,7 @@ typedef struct s_redir
 {
 	t_token_type	type;
 	int				heredoc_fd;
+	int				quoted;
 	char			*file;
 	struct s_redir	*next;
 }	t_redir;
@@ -117,6 +118,7 @@ char	*env_get(t_env *env, char *key);
 void	expand_cmd(t_cmd *cmd, t_shell *shell);
 char	*expand_var(char *str, t_shell *shell);
 char	*get_var_name(char *str, int *i);
+char	*expand_heredoc_line(char *line, t_shell *shell);
 char	*str_join_free(char *s1, char *s2);
 char	*char_join(char *s, char c);
 char	*remove_quotes(char *str);
@@ -139,7 +141,7 @@ int		handle_exit_status(int *i, t_shell *shell, char **result);
 int		handle_variable(char *str, int *i, t_shell *shell, char **result);
 int		handle_dollar(char *str, t_expand *st, t_shell *shell, char **result);
 void	heredoc_sigint(int sig);
-int		heredoc_child(char *limiter, int fd);
+int		heredoc_child(t_redir *r, int fd, t_shell *shell);
 int		open_heredoc_file(int *rfd);
 void	update_fds(int *in_fd, int *pipe_fd, t_cmd *cur);
 void	setup_prompt_signals(void);

@@ -84,6 +84,8 @@ static int	expand_redirs(t_redir *r, t_shell *shell)
 	while (r)
 	{
 		if (r->type == T_HEREDOC)
+			r->quoted = ft_strchr(r->file, '\'') || ft_strchr(r->file, '"');
+		if (r->type == T_HEREDOC)
 			done = remove_quotes(r->file);
 		else
 			done = expand_var(r->file, shell);

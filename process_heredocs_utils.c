@@ -19,7 +19,7 @@ void	heredoc_sigint(int sig)
 	exit(130);
 }
 
-int	heredoc_child(char *limiter, int fd)
+int	heredoc_child(t_redir *r, int fd, t_shell *shell)
 {
 	char	*line;
 
@@ -28,11 +28,15 @@ int	heredoc_child(char *limiter, int fd)
 		line = readline("> ");
 		if (!line)
 			break ;
-		if (!ft_strcmp(line, limiter))
+		if (!ft_strcmp(line, r->file))
 		{
 			free(line);
 			break ;
 		}
+		if (!r->quoted)
+			line = expand_heredoc_line(line, shell);
+		if (!line)
+			break ;
 		write (fd, line, ft_strlen(line));
 		write (fd, "\n", 1);
 		free (line);

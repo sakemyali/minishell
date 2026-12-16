@@ -1,0 +1,14 @@
+cat << E
+$FZ_A x ${FZ_A}y $? a $ b
+'$FZ_A' "$FZ_SP" $FZ_DOL x$FZ_EMPTY- $
+E
+cat << 'E'
+$FZ_A '$FZ_A'
+E
+cat << "E"x
+$FZ_A
+Ex
+false
+cat << E
+$?
+E
