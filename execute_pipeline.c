@@ -22,6 +22,8 @@ static int	run_builtin_here(t_cmd *cmd, t_shell *shell)
 		return (exec_builtin(cmd, shell));
 	saved_in = dup(STDIN_FILENO);
 	saved_out = dup(STDOUT_FILENO);
+	if (saved_in < 0 || saved_out < 0)
+		return (perror("dup"), close(saved_in), close(saved_out), 1);
 	status = 1;
 	if (!apply_redirections(cmd))
 		status = exec_builtin(cmd, shell);
